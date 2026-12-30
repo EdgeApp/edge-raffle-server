@@ -14,6 +14,7 @@
     "lint": "eslint . --ext .ts,.tsx",
     "fix": "eslint . --ext .ts,.tsx --fix",
     "clean": "rimraf lib dist",
+    "test": "node -r sucrase/register src/__tests__/couchId.test.ts",
     "precommit": "yarn lint && yarn tsc --noEmit",
     "postinstall": "yarn prepare"
   },
