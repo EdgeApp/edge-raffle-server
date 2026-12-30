@@ -13,6 +13,7 @@ import {
   asRewardVerification
 } from '../../common/rewardsTypes'
 import { config } from '../../config'
+import { isSafeCouchId } from '../shared/couchId'
 
 const couch = nano(config.couchDbFullpath)
 
@@ -196,6 +197,7 @@ export const findActiveCampaignByTicker = async (
 export const getCampaignById = async (
   id: string
 ): Promise<RewardCampaign | null> => {
+  if (!isSafeCouchId(id)) return null
   const db = getCampaignsDb()
   try {
     return asRewardCampaign(await db.get(id))
@@ -285,6 +287,7 @@ export const findByVerificationToken = async (
 export const getVerificationById = async (
   id: string
 ): Promise<RewardVerification | null> => {
+  if (!isSafeCouchId(id)) return null
   const db = getVerificationsDb()
   try {
     return asRewardVerification(await db.get(id))
@@ -381,6 +384,7 @@ export const createCaptchaSession = async (): Promise<string> => {
 export const consumeCaptchaSession = async (
   token: string
 ): Promise<boolean> => {
+  if (!isSafeCouchId(token)) return false
   const db = getCaptchaSessionsDb()
   try {
     const doc = await db.get(token)

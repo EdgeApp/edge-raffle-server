@@ -2,6 +2,7 @@ import nano from 'nano'
 
 import { asRaffleCampaign, type RaffleCampaign } from '../../common/types'
 import { config } from '../../config'
+import { isSafeCouchId } from '../shared/couchId'
 
 const couch = nano(config.couchDbFullpath)
 
@@ -108,6 +109,7 @@ export const getCampaignsDb = (): nano.DocumentScope<any> => {
 export const getCampaignById = async (
   campaignId: string
 ): Promise<RaffleCampaign | null> => {
+  if (!isSafeCouchId(campaignId)) return null
   const db = getCampaignsDb()
   try {
     const doc = await db.get(campaignId)
